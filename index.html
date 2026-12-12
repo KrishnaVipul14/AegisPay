@@ -1,191 +1,446 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AegisPay - Autonomous Payments Prototype</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>AegisPay — Autonomous Payment Routing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#6366f1',
+        'brand-purple': '#8b5cf6',
+        'brand-pink': '#ec4899',
+        'success': '#10b981',
+        'warning': '#f59e0b',
+        'error': '#FF5449',
+        'primary-60': '#8083FF',
+        'primary-90': '#E1E0FF',
+        'secondary-60': '#A078FF',
+        'dark-primary': '#494BD6',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#2F2EBE',
+        'dark-on-primary-container': '#E1E0FF',
+        'dark-secondary': '#6D3BD7',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-surface': '#0f0f23',
+        'dark-surface-card': '#16162a',
+        'dark-surface-elevated': '#1a1a2e',
+        'dark-surface-highest': '#2F2E44',
+        'dark-on-surface': '#f8f9fa',
+        'dark-on-surface-muted': '#9aa0a6',
+        'dark-outline': '#45455B',
+        'dark-outline-variant': '#2F2E44',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'input': '10px',
+        'DEFAULT': '12px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '79px', letterSpacing: '-2.16px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '37px', letterSpacing: '-0.64px', fontWeight: '800' }],
+        'headline-lg': ['44px', { lineHeight: '53px', letterSpacing: '-0.88px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.42px', fontWeight: '700' }],
+        'title-lg': ['21px', { lineHeight: '27px', letterSpacing: '-0.21px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.48px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hover-lift': '300ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hover-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
 </head>
-<body>
-  <header>
-    <div class="header-inner container">
-      <a href="#" class="logo">AegisPay</a>
-      <nav class="nav">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-brand-indigo selection:text-dark-on-primary">
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-container container">
-      <div class="hero-content">
-        <div class="hero-badge">🚢 Autonomous Payments</div>
-        <h1>AegisPay</h1>
-        <p>Intelligent payment orchestration that automatically routes transactions through the optimal gateway for best approval rates and lowest costs.</p>
-        <div class="hero-actions">
-          <a href="#how-it-works" class="cta-primary">Get Started Now</a>
-          <a href="#contact" class="cta-secondary">Watch Demo</a>
-        </div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- FIXED HEADER -->
+    <header class="sticky top-0 z-50 border-b border-dark-outline-variant/70 bg-dark-surface/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-gutter-xl py-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-sm">
+          <svg class="h-8 w-8 text-brand-indigo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 16H15L19 10L23 22" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="9" cy="16" r="2" fill="#ec4899"></circle>
+            <circle cx="23" cy="22" r="2" fill="#10b981"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-tight">AegisPay</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#features" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted transition-colors duration-state-change hover:text-dark-on-surface">Features</a>
+            <a href="#how-it-works" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted transition-colors duration-state-change hover:text-dark-on-surface">How It Works</a>
+            <a href="#cta" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted transition-colors duration-state-change hover:text-dark-on-surface">Analysis</a>
+            <a href="#footer" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted transition-colors duration-state-change hover:text-dark-on-surface">Docs</a>
+          </div>
+          <a href="#cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-dark-primary px-gutter-lg py-2.5 font-label text-label-md text-dark-on-primary shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo active:scale-[0.96]">
+            <span data-design-text-token="label-md">Get Started</span>
+          </a>
+        </nav>
       </div>
-      <div class="hero-visual">
-        <div class="payment-card">
-          <h3>Test Payment</h3>
-          <p>Enter amount to see autonomous routing in action</p>
-          <form class="form-group label-top">
-            <label class="form-label">Amount</label>
-            <input type="number" class="form-input" id="amount" placeholder="0.00" min="0.01" required>
-          </form>
-          <form class="form-row">
-            <div class="form-group label-top">
-              <label class="form-label">Currency</label>
-              <input type="text" class="form-input" value="USD" readonly>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- HERO SECTION -->
+      <section class="relative overflow-hidden border-b border-dark-outline-variant/60 py-section">
+        <div class="mx-auto grid max-w-7xl grid-cols-12 items-center gap-gutter-xl px-gutter-xl">
+          <!-- Hero Left Column -->
+          <div class="col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full border border-brand-indigo/40 bg-dark-surface-elevated px-3.5 py-1.5 font-label text-label-sm text-primary-90">
+              <span class="material-symbols-outlined text-[16px] text-brand-purple" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-sm">Autonomous Payments</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">AegisPay</h1>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-primary-60">Autonomous Payment Routing Infrastructure</p>
             </div>
-            <div class="form-group label-top">
-              <label class="form-label">Gateway</label>
-              <input type="text" class="form-input" id="gateway" readonly>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty max-w-prose">
+              Route every transaction across global acquiring networks in real time. AegisPay evaluates gateway latency, authorization probability, and interchange fees on every checkout to maximize approvals and eliminate single-provider outages.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-lg py-3.5 font-label text-label-md text-dark-on-primary shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface active:scale-[0.96]">
+                <span data-design-text-token="label-md">Get Started Now</span>
+              </a>
+
+              <a href="#how-it-works" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-dark-outline bg-dark-surface-elevated px-gutter-lg py-3.5 font-label text-label-md text-dark-on-surface transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:border-brand-indigo hover:bg-dark-surface-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface active:scale-[0.96]">
+                <span class="material-symbols-outlined text-[18px] text-primary-60" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-md">Watch Demo</span>
+              </a>
             </div>
-          </form>
-          <button type="button" class="cta-fullwidth" onclick="processPayment()">Route Payment</button>
-        </div>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-number" id="stat-amount">0</div>
-        <div class="stat-label">Transactions Processed</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" id="stat-savings">0</div>
-        <div class="stat-label">% Cost Savings</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" id="stat-approval">96</div>
-        <div class="stat-label">Avg. Approval Rate</div>
-      </div>
-    </div>
-  </section>
 
-  <main>
-    <section id="features" class="section">
-      <div class="section-header">
-        <h2>Why Choose AegisPay</h2>
-        <p>Our autonomous platform optimizes every transaction in real-time</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-            </svg>
+            <!-- Stats Row -->
+            <div class="mt-gutter-md grid w-full grid-cols-3 gap-gutter-lg border-t border-dark-outline-variant pt-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface tabular-nums">$48.2B+</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Annual Routed Volume</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-success tabular-nums">99.4%</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Authorization Rate</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary-60 tabular-nums">1.42%</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Avg. Processing Savings</span>
+              </div>
+            </div>
           </div>
-          <h3>Smart Routing</h3>
-          <p>AI-driven gateway selection that analyzes success rates, fees, and latency to choose the best path for every transaction.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-            </svg>
-          </div>
-          <h3>Fraud Detection</h3>
-          <p>Real-time AI-powered monitoring that learns and adapts to new threats, keeping your transactions secure.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3v8l6 4v4h-8v12h-2v-12h-6v-4l-6-4V3zM2 12l2.59-1.45c.07-.16.12-.35.12-.55s-.05-.39-.12-.55l-2.59-1.45c-.28-.16-.53-.05-.68.18L6 16l-1.48-2.67c-.2-.36-.12-.71.18-.9l2.55-1.85c.22-.16.31-.09.31-.31s-.09-.15-.31-.31l-2.55-1.85L6 12l-1.52-2.75c-.08-.36.12-.68.28-.85l2.68-2.16.02-.27c0-.22.08-.45.12-.55z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-            </svg>
-          </div>
-          <h3>Instant Settlements</h3>
-          <p>Near-instant fund transfers across all major payment providers, reducing wait times from days to seconds.</p>
-        </div>
-      </div>
-    </section>
 
-    <section id="how-it-works" class="section">
-      <div class="section-header">
-        <h2>How It Works</h2>
-        <p>Simple, intelligent, autonomous</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Initiate Transaction</h3>
-            <p>Customer starts payment on your platform</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>AI Analysis</h3>
-            <p>Our system analyzes 100+ variables to select optimal gateway</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Execute Payment</h3>
-            <p>Payment processed through selected gateway</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">4</div>
-          <div class="step-content">
-            <h3>Settlement</h3>
-            <p>Funds settle instantly to your account</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+          <!-- Hero Right Column: Interactive Payment Routing Card + Network Graphic -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Payment Form Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md rounded-card border border-dark-outline-variant bg-dark-surface-card/90 backdrop-blur-md p-gutter-lg shadow-lg transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-1 hover:border-brand-indigo/70">
+              <header class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-brand-indigo" aria-hidden="true">bolt</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Live Route Simulator</h2>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 rounded-full border border-success/40 bg-success/10 px-2.5 py-0.5 font-label text-label-sm text-success">
+                  <span data-design-text-token="label-sm">14ms Latency</span>
+                </span>
+              </header>
 
-  <section class="cta-section">
-    <div class="cta-inner container">
-      <div class="cta-content">
-        <h2>Ready to Optimize</h2>
-        <p>Join thousands of businesses saving on payment processing fees with AegisPay's autonomous routing.</p>
-        <div class="cta-actions">
-          <a href="#contact" class="cta-primary">Start Free Trial</a>
-          <a href="#contact" class="cta-secondary">Contact Sales</a>
+              <form id="route-simulator-form" class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="col-span-2 flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Amount</span>
+                    <input id="sim-amount" type="text" value="12,450.00" class="w-full rounded-input border border-dark-outline bg-dark-surface-elevated px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface tabular-nums transition-colors duration-state-change focus:border-brand-indigo focus:outline-none focus:ring-2 focus:ring-brand-indigo/40">
+                  </label>
+                  <label class="col-span-1 flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Currency</span>
+                    <select id="sim-currency" class="w-full rounded-input border border-dark-outline bg-dark-surface-elevated px-3 py-2.5 font-label text-label-md text-dark-on-surface transition-colors duration-state-change focus:border-brand-indigo focus:outline-none focus:ring-2 focus:ring-brand-indigo/40">
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="GBP">GBP</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Gateway Selection</span>
+                  <div class="grid grid-cols-3 gap-gutter-sm">
+                    <button type="button" data-gateway="Autonomous (Optimal)" class="gateway-opt rounded-input border border-brand-indigo bg-dark-primary/20 px-2.5 py-2 font-label text-label-sm text-dark-on-surface transition-colors duration-state-change">Auto-Route</button>
+                    <button type="button" data-gateway="Adyen Direct" class="gateway-opt rounded-input border border-dark-outline bg-dark-surface-elevated px-2.5 py-2 font-label text-label-sm text-dark-on-surface-muted transition-colors duration-state-change hover:border-brand-indigo/60 hover:text-dark-on-surface">Adyen</button>
+                    <button type="button" data-gateway="Stripe Enterprise" class="gateway-opt rounded-input border border-dark-outline bg-dark-surface-elevated px-2.5 py-2 font-label text-label-sm text-dark-on-surface-muted transition-colors duration-state-change hover:border-brand-indigo/60 hover:text-dark-on-surface">Stripe</button>
+                  </div>
+                </div>
+
+                <div id="sim-result" class="flex items-center justify-between rounded-input border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Selected Rail: <strong id="sim-rail-name" class="text-dark-on-surface font-semibold">Autonomous (Optimal)</strong></span>
+                  <span data-design-text-token="label-sm" id="sim-fee-save" class="font-label text-label-sm text-success tabular-nums">Save 38 bps</span>
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-lg py-3 font-label text-label-md text-dark-on-primary shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo active:scale-[0.96]">
+                  <span data-design-text-token="label-md">Route Payment</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+            </article>
+
+            <!-- Abstract Payment Routing Topology Visual -->
+            <div class="rounded-card border border-dark-outline-variant bg-dark-surface-card p-gutter-md">
+              <div class="mb-gutter-xs flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">Active Routing Topology</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-pink tabular-nums">3 Active Corridors</span>
+              </div>
+              <svg viewBox="0 0 420 96" class="w-full h-24" fill="none" role="img" aria-label="Payment routing network topology">
+                <!-- Connecting paths -->
+                <path d="M84 48 C130 48, 140 20, 190 20" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"></path>
+                <path d="M84 48 L190 48" stroke="#10b981" stroke-width="2"></path>
+                <path d="M84 48 C130 48, 140 76, 190 76" stroke="#45455B" stroke-width="1.5"></path>
+                <path d="M278 20 C310 20, 320 48, 340 48" stroke="#6366f1" stroke-width="1.5"></path>
+                <path d="M278 48 L340 48" stroke="#10b981" stroke-width="2"></path>
+                <path d="M278 76 C310 76, 320 48, 340 48" stroke="#45455B" stroke-width="1.5"></path>
+
+                <!-- Origin node -->
+                <rect x="8" y="32" width="76" height="32" rx="8" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5"></rect>
+                <text x="46" y="52" text-anchor="middle" fill="#f8f9fa" font-family="Inter, sans-serif" font-size="11" font-weight="600">Checkout</text>
+
+                <!-- Rail nodes -->
+                <rect x="190" y="6" width="88" height="26" rx="6" fill="#1a1a2e" stroke="#2F2E44"></rect>
+                <text x="234" y="23" text-anchor="middle" fill="#9aa0a6" font-family="Inter, sans-serif" font-size="10">US-East · 19ms</text>
+
+                <rect x="190" y="35" width="88" height="26" rx="6" fill="#1a1a2e" stroke="#10b981" stroke-width="1.5"></rect>
+                <text x="234" y="52" text-anchor="middle" fill="#10b981" font-family="Inter, sans-serif" font-size="10" font-weight="600">Primary · 14ms</text>
+
+                <rect x="190" y="64" width="88" height="26" rx="6" fill="#1a1a2e" stroke="#2F2E44"></rect>
+                <text x="234" y="81" text-anchor="middle" fill="#9aa0a6" font-family="Inter, sans-serif" font-size="10">EU-SEPA · 28ms</text>
+
+                <!-- Destination node -->
+                <rect x="340" y="32" width="72" height="32" rx="8" fill="#1a1a2e" stroke="#10b981" stroke-width="1.5"></rect>
+                <text x="376" y="52" text-anchor="middle" fill="#f8f9fa" font-family="Inter, sans-serif" font-size="11" font-weight="600">Settled</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" class="border-b border-dark-outline-variant/60 py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="mb-12 flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">Engineered for Zero-Drop Authorization</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty">Replace brittle static payment rules with deterministic failover, real-time fee intelligence, and unified vaulting.</p>
+          </div>
+
+          <div class="grid grid-cols-3 items-stretch gap-gutter-lg">
+            <!-- Feature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col gap-gutter-md rounded-card border border-dark-outline-variant bg-dark-surface-card/90 backdrop-blur-md p-gutter-xl shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-3 hover:border-brand-indigo hover:bg-dark-surface-elevated">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-input bg-dark-surface-elevated border border-dark-outline-variant text-primary-60 transition-colors duration-hover-lift group-hover:text-brand-pink group-hover:border-brand-indigo/60">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">alt_route</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Sub-50ms Gateway Failover</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Automatically reroute soft declines, 3DS timeouts, and processor brownouts across secondary acquirers before the checkout session stalls.</p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col gap-gutter-md rounded-card border border-dark-outline-variant bg-dark-surface-card/90 backdrop-blur-md p-gutter-xl shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-3 hover:border-brand-indigo hover:bg-dark-surface-elevated">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-input bg-dark-surface-elevated border border-dark-outline-variant text-primary-60 transition-colors duration-hover-lift group-hover:text-brand-pink group-hover:border-brand-indigo/60">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">monitoring</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Interchange Cost Intelligence</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Score every BIN, card network, and settlement currency in real time to select the lowest-cost acquiring corridor without sacrificing approval lift.</p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col gap-gutter-md rounded-card border border-dark-outline-variant bg-dark-surface-card/90 backdrop-blur-md p-gutter-xl shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-3 hover:border-brand-indigo hover:bg-dark-surface-elevated">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-input bg-dark-surface-elevated border border-dark-outline-variant text-primary-60 transition-colors duration-hover-lift group-hover:text-brand-pink group-hover:border-brand-indigo/60">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shield_lock</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Unified PCI-Scoped Vault</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Tokenize payment credentials once in an agnostic vault so you can add, test, or rebalance PSPs with zero customer re-entry or lock-in.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS SECTION -->
+      <section id="how-it-works" class="border-b border-dark-outline-variant/60 py-section">
+        <div class="mx-auto max-w-5xl px-gutter-xl">
+          <div class="mb-12 flex flex-col items-center text-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">How Autonomous Routing Works</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty max-w-2xl">Deploy alongside your existing payment stack in four deterministic steps.</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col items-center text-center gap-gutter-md">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-dark-primary to-dark-secondary font-title text-title-md text-dark-on-primary shadow-md tabular-nums">1</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Connect Gateways</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Link Stripe, Adyen, or regional acquirers using encrypted API keys.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-md">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-dark-primary to-dark-secondary font-title text-title-md text-dark-on-primary shadow-md tabular-nums">2</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Set Routing Guardrails</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Define fee caps, regional compliance rules, and failover priorities.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-md">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-dark-primary to-dark-secondary font-title text-title-md text-dark-on-primary shadow-md tabular-nums">3</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Autonomous Execution</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Every checkout is scored for latency and approval lift in under 15ms.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-md">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-dark-primary to-dark-secondary font-title text-title-md text-dark-on-primary shadow-md tabular-nums">4</div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Unified Settlement</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Consolidate webhooks, disputes, and payout ledgers into one stream.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA SECTION -->
+      <section id="cta" class="py-section bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.14),_transparent_70%)]">
+        <div class="mx-auto max-w-3xl px-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-lg rounded-card border border-dark-outline-variant bg-dark-surface-card/90 backdrop-blur-md p-gutter-xl shadow-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">Quantify Your Routing Uplift</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty">Share your monthly processing volume for a tailored interchange and approval recovery benchmark.</p>
+            </div>
+
+            <form class="w-full flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-md text-left">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Work Email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined pointer-events-none absolute left-3 text-[18px] text-dark-on-surface-muted" aria-hidden="true">mail</span>
+                    <input type="email" placeholder="treasury@company.com" inputmode="email" class="w-full rounded-input border border-dark-outline bg-dark-surface-elevated pl-10 pr-gutter-md py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-muted transition-colors duration-state-change focus:border-brand-indigo focus:outline-none focus:ring-2 focus:ring-brand-indigo/40">
+                  </div>
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Monthly Volume (USD)</span>
+                  <input type="number" placeholder="2500000" inputmode="numeric" class="w-full rounded-input border border-dark-outline bg-dark-surface-elevated px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-muted tabular-nums transition-colors duration-state-change focus:border-brand-indigo focus:outline-none focus:ring-2 focus:ring-brand-indigo/40">
+                </label>
+              </div>
+
+              <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-dark-primary px-gutter-lg py-3.5 font-label text-label-md text-dark-on-primary shadow-md transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo active:scale-[0.96]">
+                  <span data-design-text-token="label-md">Get My Optimization Analysis</span>
+                </button>
+
+                <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-dark-outline bg-dark-surface-elevated px-gutter-lg py-3.5 font-label text-label-md text-dark-on-surface transition-transform transition-colors duration-hover-lift ease-hover-lift hover:-translate-y-0.5 hover:border-brand-indigo hover:bg-dark-surface-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo active:scale-[0.96]">
+                  <span data-design-text-token="label-md">Contact Sales</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="border-t border-dark-outline-variant bg-dark-surface py-12">
+      <div class="mx-auto grid max-w-7xl grid-cols-3 gap-gutter-xl px-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AegisPay</span>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted max-w-xs">Autonomous payment orchestration and multi-acquirer routing for modern finance teams.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Platform</span>
+          <div class="flex flex-wrap gap-gutter-lg">
+            <a href="#features" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface">Features</a>
+            <a href="#cta" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface">Pricing</a>
+            <a href="#how-it-works" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface">Documentation</a>
+            <a href="#top" data-design-text-token="label-md" class="font-label text-label-md text-success hover:text-dark-on-surface">Status</a>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">PCI-DSS Level 1 · SOC2 Type II</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-muted">© 2026 AegisPay Inc. All rights reserved.</span>
         </div>
       </div>
-      <div class="cta-form">
-        <h3>Get Started</h3>
-        <form class="form-group label-top">
-          <label class="form-label">Business Email</label>
-          <input type="email" class="form-input" placeholder="your@business.com" required>
-        </form>
-        <form class="form-group label-top">
-          <label class="form-label">Monthly Transaction Volume</label>
-          <input type="number" class="form-input" placeholder="0" min="0" required>
-        </form>
-        <button type="submit" class="cta-fullwidth">Get My Optimization Analysis</button>
-      </div>
-    </div>
-  </section>
+    </footer>
+  </div>
 
-  <footer>
-    <div class="footer-inner container">
-      <div class="footer-brand">
-        <p>AegisPay Autonomous Payment Platform — 2026. Intelligent routing for modern businesses.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#">Features</a>
-        <a href="#">Pricing</a>
-        <a href="#">Documentation</a>
-        <a href="#">Status</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 AegisPay. All rights reserved.</p>
-    </div>
-  </footer>
+  <script>
+    (function () {
+      var opts = document.querySelectorAll('.gateway-opt');
+      var railName = document.getElementById('sim-rail-name');
+      var feeSave = document.getElementById('sim-fee-save');
+      var form = document.getElementById('route-simulator-form');
+      var savingsMap = {
+        'Autonomous (Optimal)': 'Save 38 bps',
+        'Adyen Direct': 'Save 21 bps',
+        'Stripe Enterprise': 'Save 14 bps'
+      };
+      opts.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          opts.forEach(function (b) {
+            b.classList.remove('border-brand-indigo', 'bg-dark-primary/20', 'text-dark-on-surface');
+            b.classList.add('border-dark-outline', 'bg-dark-surface-elevated', 'text-dark-on-surface-muted');
+          });
+          btn.classList.add('border-brand-indigo', 'bg-dark-primary/20', 'text-dark-on-surface');
+          btn.classList.remove('border-dark-outline', 'bg-dark-surface-elevated', 'text-dark-on-surface-muted');
+          var gw = btn.getAttribute('data-gateway');
+          if (railName) railName.textContent = gw;
+          if (feeSave) feeSave.textContent = savingsMap[gw] || 'Save 25 bps';
+        });
+      });
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var amt = document.getElementById('sim-amount').value || '12,450.00';
+          var cur = document.getElementById('sim-currency').value || 'USD';
+          if (feeSave) feeSave.textContent = 'Routed ' + cur + ' ' + amt;
+        });
+      }
+    })();
+  </script>
 
-  <script src="script.js"></script>
-</body>
-</html>
+
+</body></html>

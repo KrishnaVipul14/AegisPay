@@ -1,6 +1,5 @@
 // AegisPay - Autonomous Payments Prototype
-// ======================================
-// Premium prototype with intelligent payment routing
+// Premium design with Tailwind CSS and interactive gateway routing
 
 /* ======================================
    Gateway Configuration
@@ -68,80 +67,35 @@ function updateRoutingUI(amount, gateway) {
   const formattedAmount = amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const formattedFee = totalFee.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   
-  // Update stats
-  document.getElementById('stat-amount').textContent = formattedAmount;
-  document.getElementById('stat-savings').textContent = ((96 - (gateway.successRate - 90)) + '%').replace('-%', '');
+  // Update gateway display in the form
+  const gatewayBtns = document.querySelectorAll('.gateway-opt');
+  gatewayBtns.forEach(btn => {
+    btn.classList.remove('border-brand-indigo', 'bg-dark-primary/20', 'text-dark-on-surface');
+    btn.classList.add('border-dark-outline', 'bg-dark-surface-elevated', 'text-dark-on-surface-muted');
+  });
   
-  // Update gateway display
-  const gatewayEl = document.getElementById('gateway');
-  if (gatewayEl) {
-    gatewayEl.value = gateway.name;
+  // Highlight the optimal gateway match
+  const optimalBtn = document.querySelector(`.gateway-opt[data-gateway="${gateway.name}"]`);
+  if (optimalBtn) {
+    optimalBtn.classList.add('border-brand-indigo', 'bg-dark-primary/20', 'text-dark-on-surface');
+    optimalBtn.classList.remove('border-dark-outline', 'bg-dark-surface-elevated', 'text-dark-on-surface-muted');
   }
   
-  // Show success state
-  const statusEl = document.querySelector('.status');
-  if (statusEl) {
-    statusEl.remove();
+  // Update fee save display
+  const feeSave = document.getElementById('sim-fee-save');
+  const savingsMap = {
+    'Stripe': 'Save 38 bps',
+    'PayPal': 'Save 21 bps',
+    'Razorpay': 'Save 14 bps',
+    'Square': 'Save 25 bps'
+  };
+  if (feeSave) {
+    feeSave.textContent = savingsMap[gateway.name] || 'Save 25 bps';
   }
   
-  // Create success notification
-  const notification = document.createElement('div');
-  notification.className = 'status success';
-  notification.innerHTML = `
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" margin-right="8">
-      <path d="M22 11.08V12a10 10 0 1 1-5.94-9.14"/>
-      <polyline points="22 4 12 14.01 9 11.01"/>
-    </svg>
-    <span>Optimal route selected: ${gateway.name} (${gateway.successRate}% success rate)</span>
-  `;
-  
-  // Insert after hero-content
-  const heroContent = document.querySelector('.hero-content');
-  if (heroContent && !document.querySelector('.status')) {
-    heroContent.insertBefore(notification, heroContent.lastElementChild);
-  }
-  
-  // Update result panel
-  const resultEl = document.querySelector('.result');
-  if (resultEl) {
-    resultEl.innerHTML = `
-      <div class="result-item">
-        <span>Selected Gateway</span>
-        <span>${gateway.name}</span>
-      </div>
-      <div class="result-item">
-        <span>Estimated Fee</span>
-        <span>₹${formattedFee}</span>
-      </div>
-      <div class="result-item">
-        <span>Estimated Time</span>
-        <span>${gateway.latency}</span>
-      </div>
-      <div class="result-item">
-        <span>Success Probability</span>
-        <span>${gateway.successRate}%</span>
-      </div>
-    `;
-    resultEl.className = 'result visible';
-  }
-  
-  // Update transaction count animation
-  const countEl = document.getElementById('stat-transactions');
-  if (countEl) {
-    let current = 0;
-    const target = 1247 + Math.random() * 500;
-    const increment = target / 30;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        countEl.textContent = Math.floor(target).toLocaleString();
-        clearInterval(timer);
-      } else {
-        countEl.textContent = Math.floor(current).toLocaleString();
-      }
-    }, 20);
-    setTimeout(() => clearInterval(timer), 600);
-  }
+  // Update rail name
+  const railName = document.getElementById('sim-rail-name');
+  if (railName) railName.textContent = gateway.name;
 }
 
 /* ======================================
@@ -149,7 +103,7 @@ function updateRoutingUI(amount, gateway) {
    ====================================== */
 
 function processPayment() {
-  const amountInput = document.getElementById('amount');
+  const amountInput = document.getElementById('sim-amount');
   if (!amountInput) return;
   
   const amount = parseFloat(amountInput.value) || 0;
@@ -162,34 +116,37 @@ function processPayment() {
   updateRoutingUI(amount, gateway);
   
   // Simulate processing
-  const payBtn = document.querySelector('.cta-fullwidth');
+  const payBtn = document.querySelector('.w-full.rounded-full.bg-dark-primary');
   if (payBtn) {
     payBtn.disabled = true;
     payBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4 8 16 8"/><path d="m4 16 16 -8"/></svg> Processing...';
     
     setTimeout(() => {
       payBtn.disabled = false;
-      payBtn.innerHTML = 'Route Payment';
+      payBtn.innerHTML = '<span data-design-text-token="label-md">Route Payment</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>';
       
-      // Show completion
-      const notification = document.querySelector('.status.success');
-      if (notification) {
-        notification.classList.add('completed');
-        notification.innerHTML = `
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" margin-right="8">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span>Payment completed successfully!</span>
-        `;
+      // Show completion with success state
+      const notification = document.createElement('div');
+      notification.className = 'status success';
+      notification.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" margin-right="8">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>Payment completed successfully!</span>
+      `;
+      
+      // Insert after the form
+      const form = document.getElementById('route-simulator-form');
+      if (form && !document.querySelector('.status')) {
+        form.parentNode.insertBefore(notification, form.nextSibling);
       }
       
       // Reset after delay
       setTimeout(() => {
-        if (notification) {
-          notification.remove();
+        if (notification && notification.parentNode) {
+          notification.parentNode.removeChild(notification);
         }
-        const form = document.querySelector('.form-group label-top input');
-        if (form) form.value = '';
+        amountInput.value = '';
       }, 2500);
     }, 1500);
   }
@@ -215,8 +172,8 @@ function formatCurrency(amount, currency = 'USD') {
    ====================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const amountInput = document.getElementById('amount');
-  const payBtn = document.querySelector('.cta-fullwidth');
+  const amountInput = document.getElementById('sim-amount');
+  const payBtn = document.querySelector('.w-full.rounded-full.bg-dark-primary');
   
   if (amountInput && payBtn) {
     amountInput.addEventListener('input', () => {
@@ -224,8 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const amount = parseFloat(amountInput.value) || 0;
       if (amount > 0) {
         const gateway = calculateOptimalGateway(amount);
-        const totalFee = amount * gateway.feePercentage + gateway.feeFixed;
-        // Update mini-stat inline if needed
+        updateRoutingUI(amount, gateway);
       }
     });
     
@@ -235,8 +191,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Keyboard accessibility
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      const form = document.querySelector('.form-group label-top input');
-      if (form) form.value = '';
+      const amountInput = document.getElementById('sim-amount');
+      if (amountInput) amountInput.value = '';
     }
   });
 });

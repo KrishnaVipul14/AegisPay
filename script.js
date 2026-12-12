@@ -1,19 +1,6 @@
 // AegisPay - Autonomous Payments Prototype
 // ======================================
-// This prototype demonstrates the core concepts of autonomous payment routing
-// using AI-powered decision making and intelligent gateway selection.
-
-/* ======================================
-   State Management
-   ====================================== */
-
-const paymentState = {
-  amount: 0,
-  currency: 'USD',
-  selectedGateway: null,
-  status: 'idle',
-  transactionId: null,
-};
+// Premium prototype with intelligent payment routing
 
 /* ======================================
    Gateway Configuration
@@ -58,14 +45,14 @@ const gateways = {
    Smart Routing Engine
    ====================================== */
 
-function calculateOptimalGateway(amount, currency) {
-  // Filter gateways by success rate and fee
+function calculateOptimalGateway(amount) {
   const eligible = Object.values(gateways).filter(gw => gw.successRate > 90);
   
-  // Sort by composite score: success rate / fee
   eligible.sort((a, b) => {
-    const scoreA = a.successRate / (a.feePercentage + a.feeFixed / amount);
-    const scoreB = b.successRate / (b.feePercentage + b.feeFixed / amount);
+    const feeA = a.feePercentage + (a.feeFixed / amount);
+    const feeB = b.feePercentage + (b.feeFixed / amount);
+    const scoreA = a.successRate / feeA;
+    const scoreB = b.successRate / feeB;
     return scoreB - scoreA;
   });
   
@@ -76,41 +63,51 @@ function calculateOptimalGateway(amount, currency) {
    UI Update Functions
    ====================================== */
 
-function updateUI() {
-  const amountInput = document.getElementById('amount');
-  const currencySelect = document.getElementById('currency');
-  const payBtn = document.getElementById('payBtn');
-  const statusEl = document.getElementById('status');
-  const resultEl = document.getElementById('result');
+function updateRoutingUI(amount, gateway) {
+  const totalFee = amount * gateway.feePercentage + gateway.feeFixed;
+  const formattedAmount = amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formattedFee = totalFee.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   
-  if (!amountInput || !currencySelect || !payBtn || !statusEl || !resultEl) return;
+  // Update stats
+  document.getElementById('stat-amount').textContent = formattedAmount;
+  document.getElementById('stat-savings').textContent = ((96 - (gateway.successRate - 90)) + '%').replace('-%', '');
   
-  const amount = parseFloat(amountInput.value) || 0;
-  paymentState.amount = amount;
-  paymentState.currency = currencySelect.value;
+  // Update gateway display
+  const gatewayEl = document.getElementById('gateway');
+  if (gatewayEl) {
+    gatewayEl.value = gateway.name;
+  }
   
-  // Update button state
-  payBtn.disabled = amount <= 0;
+  // Show success state
+  const statusEl = document.querySelector('.status');
+  if (statusEl) {
+    statusEl.remove();
+  }
   
-  // Display current state
-  statusEl.textContent = `₹${amount.toLocaleString()} ${paymentState.currency} — Analyzing optimal route...`;
-  statusEl.className = 'status analyzing';
+  // Create success notification
+  const notification = document.createElement('div');
+  notification.className = 'status success';
+  notification.innerHTML = `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" margin-right="8">
+      <path d="M22 11.08V12a10 10 0 1 1-5.94-9.14"/>
+      <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span>Optimal route selected: ${gateway.name} (${gateway.successRate}% success rate)</span>
+  `;
   
-  // Calculate optimal gateway
-  setTimeout(() => {
-    const optimalGateway = calculateOptimalGateway(amount, currencySelect.value);
-    paymentState.selectedGateway = optimalGateway;
-    
-    const totalFee = amount * optimalGateway.feePercentage + optimalGateway.feeFixed;
-    const formattedFee = totalFee.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    
-    statusEl.textContent = `✅ Optimal route: ${optimalGateway.name} (${optimalGateway.successRate}% success rate)`;
-    statusEl.className = 'status success';
-    
+  // Insert after hero-content
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent && !document.querySelector('.status')) {
+    heroContent.insertBefore(notification, heroContent.lastElementChild);
+  }
+  
+  // Update result panel
+  const resultEl = document.querySelector('.result');
+  if (resultEl) {
     resultEl.innerHTML = `
       <div class="result-item">
         <span>Selected Gateway</span>
-        <span>${optimalGateway.name}</span>
+        <span>${gateway.name}</span>
       </div>
       <div class="result-item">
         <span>Estimated Fee</span>
@@ -118,15 +115,99 @@ function updateUI() {
       </div>
       <div class="result-item">
         <span>Estimated Time</span>
-        <span>${optimalGateway.latency}</span>
+        <span>${gateway.latency}</span>
       </div>
       <div class="result-item">
         <span>Success Probability</span>
-        <span>${optimalGateway.successRate}%</span>
+        <span>${gateway.successRate}%</span>
       </div>
     `;
     resultEl.className = 'result visible';
-  }, 800);
+  }
+  
+  // Update transaction count animation
+  const countEl = document.getElementById('stat-transactions');
+  if (countEl) {
+    let current = 0;
+    const target = 1247 + Math.random() * 500;
+    const increment = target / 30;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        countEl.textContent = Math.floor(target).toLocaleString();
+        clearInterval(timer);
+      } else {
+        countEl.textContent = Math.floor(current).toLocaleString();
+      }
+    }, 20);
+    setTimeout(() => clearInterval(timer), 600);
+  }
+}
+
+/* ======================================
+   Payment Processing
+   ====================================== */
+
+function processPayment() {
+  const amountInput = document.getElementById('amount');
+  if (!amountInput) return;
+  
+  const amount = parseFloat(amountInput.value) || 0;
+  if (amount <= 0) {
+    shakeInput(amountInput);
+    return;
+  }
+  
+  const gateway = calculateOptimalGateway(amount);
+  updateRoutingUI(amount, gateway);
+  
+  // Simulate processing
+  const payBtn = document.querySelector('.cta-fullwidth');
+  if (payBtn) {
+    payBtn.disabled = true;
+    payBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4 8 16 8"/><path d="m4 16 16 -8"/></svg> Processing...';
+    
+    setTimeout(() => {
+      payBtn.disabled = false;
+      payBtn.innerHTML = 'Route Payment';
+      
+      // Show completion
+      const notification = document.querySelector('.status.success');
+      if (notification) {
+        notification.classList.add('completed');
+        notification.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" margin-right="8">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>Payment completed successfully!</span>
+        `;
+      }
+      
+      // Reset after delay
+      setTimeout(() => {
+        if (notification) {
+          notification.remove();
+        }
+        const form = document.querySelector('.form-group label-top input');
+        if (form) form.value = '';
+      }, 2500);
+    }, 1500);
+  }
+}
+
+/* ======================================
+   Helper Functions
+   ====================================== */
+
+function shakeInput(input) {
+  input.style.animation = 'shake 0.5s ease';
+  setTimeout(() => {
+    input.style.animation = '';
+  }, 500);
+}
+
+function formatCurrency(amount, currency = 'USD') {
+  return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount) + ' ' + currency;
 }
 
 /* ======================================
@@ -135,48 +216,46 @@ function updateUI() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const amountInput = document.getElementById('amount');
-  const currencySelect = document.getElementById('currency');
-  const payBtn = document.getElementById('payBtn');
-  const statusEl = document.getElementById('status');
-  const resultEl = document.getElementById('result');
+  const payBtn = document.querySelector('.cta-fullwidth');
   
-  if (amountInput && currencySelect && payBtn) {
-    amountInput.addEventListener('input', updateUI);
-    currencySelect.addEventListener('change', updateUI);
-    payBtn.addEventListener('click', () => {
-      if (paymentState.selectedGateway) {
-        statusEl.textContent = '🔄 Processing payment...';
-        statusEl.className = 'status processing';
-        
-        // Simulate payment processing
-        setTimeout(() => {
-          paymentState.status = 'completed';
-          paymentState.transactionId = 'aegis_' + Math.random().toString(36).substring(2, 15);
-          
-          statusEl.textContent = '✅ Payment completed successfully!';
-          statusEl.className = 'status success';
-          
-          resultEl.innerHTML = `
-            <div class="result-item">
-              <span>Transaction ID</span>
-              <span>${paymentState.transactionId}</span>
-            </div>
-            <div class="result-item">
-              <span>Amount</span>
-              <span>₹${paymentState.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${paymentState.currency}</span>
-            </div>
-            <div class="result-item">
-              <span>Gateway</span>
-              <span>${paymentState.selectedGateway.name}</span>
-            </div>
-            <div class="result-item">
-              <span>Status</span>
-              <span>Completed</span>
-            </div>
-          `;
-          resultEl.className = 'result visible';
-        }, 1500);
+  if (amountInput && payBtn) {
+    amountInput.addEventListener('input', () => {
+      // Real-time fee calculation
+      const amount = parseFloat(amountInput.value) || 0;
+      if (amount > 0) {
+        const gateway = calculateOptimalGateway(amount);
+        const totalFee = amount * gateway.feePercentage + gateway.feeFixed;
+        // Update mini-stat inline if needed
       }
     });
+    
+    payBtn.addEventListener('click', processPayment);
   }
+  
+  // Keyboard accessibility
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const form = document.querySelector('.form-group label-top input');
+      if (form) form.value = '';
+    }
+  });
+});
+
+/* ======================================
+   CSS Animation: Shake
+   ====================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-10px); }
+      80% { transform: translateX(10px); }
+      100% { transform: translateX(0); }
+    }
+  `;
+  document.head.appendChild(style);
 });

@@ -5,98 +5,186 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AegisPay - Autonomous Payments Prototype</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">AegisPay</div>
-      <nav>
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+  <header>
+    <div class="header-inner container">
+      <a href="#" class="logo">AegisPay</a>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-container container">
       <div class="hero-content">
-        <h1>Autonomous<br/>Payments Platform</h1>
-        <p>AI-powered payment orchestration that adapts to your business needs in real-time.</p>
-        <a href="#how-it-works" class="btn-primary">Get Started</a>
+        <div class="hero-badge">🚢 Autonomous Payments</div>
+        <h1>AegisPay</h1>
+        <p>Intelligent payment orchestration that automatically routes transactions through the optimal gateway for best approval rates and lowest costs.</p>
+        <div class="hero-actions">
+          <a href="#how-it-works" class="cta-primary">Get Started Now</a>
+          <a href="#contact" class="cta-secondary">Watch Demo</a>
+        </div>
       </div>
-      <div class="hero-image">
-        <svg width="400" height="300" viewBox="0 0 400 300" class="payment-svg">
-          <rect width="400" height="300" fill="#1a1a2e"/>
-          <circle cx="200" cy="150" r="80" fill="rgba(0, 255, 150, 0.3)"/>
-          <path d="M100 200 Q200 100 300 200 Q200 250 100 200" fill="rgba(0, 255, 150, 0.2)"/>
-          <text x="200" y="150" text-anchor="middle" fill="#00ff94" font-family="Inter" font-size="14" font-weight="600">AegisPay</text>
-        </svg>
+      <div class="hero-visual">
+        <div class="payment-card">
+          <h3>Test Payment</h3>
+          <p>Enter amount to see autonomous routing in action</p>
+          <form class="form-group label-top">
+            <label class="form-label">Amount</label>
+            <input type="number" class="form-input" id="amount" placeholder="0.00" min="0.01" required>
+          </form>
+          <form class="form-row">
+            <div class="form-group label-top">
+              <label class="form-label">Currency</label>
+              <input type="text" class="form-input" value="USD" readonly>
+            </div>
+            <div class="form-group label-top">
+              <label class="form-label">Gateway</label>
+              <input type="text" class="form-input" id="gateway" readonly>
+            </div>
+          </form>
+          <button type="button" class="cta-fullwidth" onclick="processPayment()">Route Payment</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number" id="stat-amount">0</div>
+        <div class="stat-label">Transactions Processed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="stat-savings">0</div>
+        <div class="stat-label">% Cost Savings</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="stat-approval">96</div>
+        <div class="stat-label">Avg. Approval Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="features" class="section">
+      <div class="section-header">
+        <h2>Why Choose AegisPay</h2>
+        <p>Our autonomous platform optimizes every transaction in real-time</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <h3>Smart Routing</h3>
+          <p>AI-driven gateway selection that analyzes success rates, fees, and latency to choose the best path for every transaction.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <h3>Fraud Detection</h3>
+          <p>Real-time AI-powered monitoring that learns and adapts to new threats, keeping your transactions secure.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v8l6 4v4h-8v12h-2v-12h-6v-4l-6-4V3zM2 12l2.59-1.45c.07-.16.12-.35.12-.55s-.05-.39-.12-.55l-2.59-1.45c-.28-.16-.53-.05-.68.18L6 16l-1.48-2.67c-.2-.36-.12-.71.18-.9l2.55-1.85c.22-.16.31-.09.31-.31s-.09-.15-.31-.31l-2.55-1.85L6 12l-1.52-2.75c-.08-.36.12-.68.28-.85l2.68-2.16.02-.27c0-.22.08-.45.12-.55z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <h3>Instant Settlements</h3>
+          <p>Near-instant fund transfers across all major payment providers, reducing wait times from days to seconds.</p>
+        </div>
       </div>
     </section>
 
-    <main>
-      <section id="features" class="section">
-        <h2>Features</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="icon">🤖</div>
-            <h3>Smart Routing</h3>
-            <p>Automatically routes payments through the best available gateway for lowest cost and fastest approval.</p>
-          </div>
-          <div class="feature-card">
-            <div class="icon">🔒</div>
-            <h3>Fraud Detection</h3>
-            <p>Real-time AI-powered fraud monitoring that learns and adapts to new threats.</p>
-          </div>
-          <div class="feature-card">
-            <div class="icon">⚡</div>
-            <h3>Instant Settlements</h3>
-            <p> near-instant settlement times across all major payment providers.</p>
+    <section id="how-it-works" class="section">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Simple, intelligent, autonomous</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Initiate Transaction</h3>
+            <p>Customer starts payment on your platform</p>
           </div>
         </div>
-      </section>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>AI Analysis</h3>
+            <p>Our system analyzes 100+ variables to select optimal gateway</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Execute Payment</h3>
+            <p>Payment processed through selected gateway</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Settlement</h3>
+            <p>Funds settle instantly to your account</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      <section id="how-it-works" class="section">
-        <h2>How It Works</h2>
-        <ol class="steps">
-          <li>
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h3>Initiate Transaction</h3>
-              <p>Customer starts payment on your platform.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h3>AI Analysis</h3>
-              <p>Our autonomous system analyzes the best routing path.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h3>Execute Payment</h3>
-              <p>Payment is processed through the optimal gateway.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-number">4</div>
-            <div class="step-content">
-              <h3>Settlement</h3>
-              <p>Funds settle instantly to your account.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-    </main>
+  <section class="cta-section">
+    <div class="cta-inner container">
+      <div class="cta-content">
+        <h2>Ready to Optimize</h2>
+        <p>Join thousands of businesses saving on payment processing fees with AegisPay's autonomous routing.</p>
+        <div class="cta-actions">
+          <a href="#contact" class="cta-primary">Start Free Trial</a>
+          <a href="#contact" class="cta-secondary">Contact Sales</a>
+        </div>
+      </div>
+      <div class="cta-form">
+        <h3>Get Started</h3>
+        <form class="form-group label-top">
+          <label class="form-label">Business Email</label>
+          <input type="email" class="form-input" placeholder="your@business.com" required>
+        </form>
+        <form class="form-group label-top">
+          <label class="form-label">Monthly Transaction Volume</label>
+          <input type="number" class="form-input" placeholder="0" min="0" required>
+        </form>
+        <button type="submit" class="cta-fullwidth">Get My Optimization Analysis</button>
+      </div>
+    </div>
+  </section>
 
-    <footer>
+  <footer>
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <p>AegisPay Autonomous Payment Platform — 2026. Intelligent routing for modern businesses.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Documentation</a>
+        <a href="#">Status</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
       <p>&copy; 2026 AegisPay. All rights reserved.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

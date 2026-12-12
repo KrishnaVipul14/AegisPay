@@ -1,0 +1,14 @@
+{
+  "name": "aegispay",
+  "version": "1.0.0",
+  "description": "Autonomous Payments Prototype - Hackathon Project",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server",
+    "build": "echo 'No build step - static prototype'",
+    "test": "echo 'No test framework configured - manual testing recommended'"
+  },
+  "keywords": ["payments", "autonomous", "hackathon", "prototype", "payment-routing"],
+  "author": "AegisPay Team",
+  "license": "MIT"
+}

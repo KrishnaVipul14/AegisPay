@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisPay - Autonomous Payments Prototype</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">AegisPay</div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Autonomous<br/>Payments Platform</h1>
+        <p>AI-powered payment orchestration that adapts to your business needs in real-time.</p>
+        <a href="#how-it-works" class="btn-primary">Get Started</a>
+      </div>
+      <div class="hero-image">
+        <svg width="400" height="300" viewBox="0 0 400 300" class="payment-svg">
+          <rect width="400" height="300" fill="#1a1a2e"/>
+          <circle cx="200" cy="150" r="80" fill="rgba(0, 255, 150, 0.3)"/>
+          <path d="M100 200 Q200 100 300 200 Q200 250 100 200" fill="rgba(0, 255, 150, 0.2)"/>
+          <text x="200" y="150" text-anchor="middle" fill="#00ff94" font-family="Inter" font-size="14" font-weight="600">AegisPay</text>
+        </svg>
+      </div>
+    </section>
+
+    <main>
+      <section id="features" class="section">
+        <h2>Features</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>Smart Routing</h3>
+            <p>Automatically routes payments through the best available gateway for lowest cost and fastest approval.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>Fraud Detection</h3>
+            <p>Real-time AI-powered fraud monitoring that learns and adapts to new threats.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Instant Settlements</h3>
+            <p> near-instant settlement times across all major payment providers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section">
+        <h2>How It Works</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Initiate Transaction</h3>
+              <p>Customer starts payment on your platform.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>AI Analysis</h3>
+              <p>Our autonomous system analyzes the best routing path.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Execute Payment</h3>
+              <p>Payment is processed through the optimal gateway.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Settlement</h3>
+              <p>Funds settle instantly to your account.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 AegisPay. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
